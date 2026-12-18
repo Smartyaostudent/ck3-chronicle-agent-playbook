@@ -6,7 +6,7 @@
 
 <p>
   面向 <b>AI Agent</b> 的《十字军之王3》存档编年史视频全自动生产蓝图<br />
-  <sub>无需手写代码、无需剪映拉轴 · 下载后直接投喂给你的 AI，一键复刻 1080p 60fps 史诗成片与合规封面</sub>
+  <sub>无需手写代码、无需剪映拉轴 · 下载后直接投喂给你的 AI，自动识别游戏资产并复刻 1080p 60fps 史诗成片</sub>
 </p>
 
 <p>
@@ -29,19 +29,14 @@
 </div>
 
 ---
-## 序言
-  - 这些内容，主要丢给AI即可，同时这份文件，仅仅是基于我个人的理解完成，事实上我对于这份内容也不是很满意，所以大家可以在这个基础上进一步改进，不必直接沿用该风格。群策群力，好的idea，总是诞生于人民群众，所以发挥你的想象力！
----
 
 ## 核心特性
 
 - **AI 云盘蓝图定位，拿来即用**：本仓库不捆绑写死的个人存档或脆弱脚本，而是提供经过完整实战验证的 **Skill 工作流 + 技术架构蓝图 + 规则红线 + 视觉对标图**，下载后直接交由任意 AI Agent 按你的新存档动态生成整套工程。
-- **全旧大陆数据直驱**：指导 AI 从游戏本体与 Workshop Mod 直接提取高清地形浮雕与郡县拓扑弧，兼顾欧亚非列强态势、东方天朝更迭、开边/封臣扩张归因与战时敌国轮廓标牌。
-- **不离开地图的历史档案侧卡**：非军事内容（教改教义、文化传统、科举殿试、内阁改制、疫病、宝物与传奇）以右侧史书档案卡同框浮现，画面不断档、不切黑屏 PPT。
-- **双轨字幕配音 + Audio-First 同步**：`{ sub, tts }` 分离设计，屏幕字幕统一阿拉伯数字与无括号双年号纪年，口播自动转自然中文读法；先测语音精确时长再回写分幕时间轴，彻底消灭音画错位。
-- **14 秒关键帧视觉过审闭环**：支持先以 `--keyframes` 快速导出 12 张核心分幕 PNG + 封面给 AI 多模态自查，解决字卡重叠与中文连续标点避头问题后再出全片。
-- **RTX 独显并发硬件加速**：提供 Chromium D3D11 + FFmpeg `h264_nvenc` 多路分段渲染 + `-c:v copy` 无损合流规范，相比单路 CPU 软编提速 **2 倍以上**（实测 4 分 06 秒 / 14,760 帧全片约 30.5 分钟出片）。
-- **零外部收费插件依赖**：不要求安装第三方设计/MCP 插件，纯靠通用编程 AI Agent 自身能力即可完整跑通。
+- **自动探盘 + 明确回执**：AI 读完文档后会优先自动查找本机 CK3 游戏本体、Mod 与 `.ck3` 存档（教程以 Steam 为例，同时兼容非 Steam 版本），并**先输出“是否找到对应游戏文件”的清晰核对结果**，找不到再请用户补充，不靠猜。
+- **主干独立推进 + 附加项默认留空按需询问**：只要游戏文件与存档对上，AI 即可直接展开存档分析与地图画面策划；**配音与背景音乐等附加设置默认留空**，单独询问用户需求——哪怕没有装任何本地语音引擎或额外 Skill，也能轻松生成简洁版地图演变视频。
+- **全旧大陆数据直驱 + 档案侧卡**：直接提取游戏地形浮雕与郡县拓扑弧，支持欧亚非列强态势、东方天朝更迭、战时敌国名牌与不离开地图的右侧史书档案卡。
+- **14 秒关键帧目检 + RTX 独显并发导出**：支持 `--keyframes` 14 秒快检防文字遮挡，以及 Chromium D3D11 + `h264_nvenc` 多路分段硬编码，相比单路 CPU 提速 **2 倍以上**。
 
 ---
 
@@ -80,27 +75,28 @@
 
 | 文件路径 | 角色定位 | 给谁看 / 怎么用 |
 |---|---|---|
-| [`README.md`](./README.md) | 项目入口指南 | 了解整体能力、前置环境要求与 3 步快速启动词 |
-| [`docs/CK3存档编年史视频全流程制作教程_人机通用版.md`](./docs/CK3存档编年史视频全流程制作教程_人机通用版.md) | **完整主教程（核心）** | 人类理解全链路原理 + AI 查阅详细参数、FFmpeg 混音滤镜与防踩坑清单 |
-| [`.agents/skills/ck3-chronicle-video/SKILL.md`](./.agents/skills/ck3-chronicle-video/SKILL.md) | **标准化 AI Skill** | 放进 `.agents/skills/` 或全局 `~/.gemini/config/skills/` 后自动教 AI 按 6 步工作流开工 |
+| [`README.md`](./README.md) | 项目入口指南 | 了解整体能力、前置环境要求、自动查盘机制与 3 步快速启动词 |
+| [`docs/CK3存档编年史视频全流程制作教程_人机通用版.md`](./docs/CK3存档编年史视频全流程制作教程_人机通用版.md) | **完整主教程（核心）** | 人类理解全链路原理 + AI 获取自动查盘脚本、首轮回执模板、FFmpeg 参数与防踩坑清单 |
+| [`.agents/skills/ck3-chronicle-video/SKILL.md`](./.agents/skills/ck3-chronicle-video/SKILL.md) | **标准化 AI Skill** | 放进 `.agents/skills/` 或全局 `~/.gemini/config/skills/` 后自动教 AI 探测游戏资产并按 6 步工作流开工 |
 | [`templates/AGENTS.example.md`](./templates/AGENTS.example.md) | **工作区规则模板** | 复制重命名为 `AGENTS.md` 放进视频目录，约束 1080p/60s/封面 16 字 3 色与交付文案 |
-| [`templates/architecture-blueprints.md`](./templates/architecture-blueprints.md) | **AI 技术契约蓝图** | 给 AI 抄作业用的数据结构 Schema、混音链路参数与 NVENC 并发参数表 |
+| [`templates/architecture-blueprints.md`](./templates/architecture-blueprints.md) | **AI 技术契约蓝图** | 给 AI 抄作业用的数据结构 Schema、轻量无声兼容契约、混音链路参数与 NVENC 并发参数表 |
 | [`docs/images/`](./docs/images) | **视觉标杆与延时预览** | `3` 张成品视觉标杆图 + `1` 张动态延时预览 GIF，供多模态 AI 直接看图对齐构图、配色与字体比例 |
 
 ---
 
 ## 前置环境与 Skill 配置
 
-### 1. 本机软件环境需要做什么（开跑前准备）
+### 1. 本机软件环境需要做什么（区分“必选”与“按需”）
 
-在让 AI 动手之前，只需确认工作电脑已准备好以下 **4 项基础环境**（不需要手动配置复杂的 Python 深度学习或剪辑插件）：
+在让 AI 动手之前，只需了解以下基础环境要求——**如果你只想先出一个简洁的地图演变视频，只需前 3 项核心环境即可**：
 
-| 必备项 | 你需要做什么 | 快速自检命令（Windows PowerShell 5.1） |
-|---|---|---|
-| **Node.js (v22+)** | 安装 Node.js（高版本自带原生 `WebSocket` 与 `fetch`，AI **无需安装** 笨重的 Puppeteer / Playwright）；AI 新建工程时只需安装唯一依赖 `msedge-tts` | `node -v`<br>`npm.cmd -v` |
-| **FFmpeg 完整版** | 下载并把 **Full Build** 版加入系统 `PATH`（精简版缺 `h264_nvenc`、`loudnorm` 与 `sidechaincompress` 会报错） | `ffmpeg -hide_banner -encoders \| Select-String "h264_nvenc"` |
-| **Microsoft Edge / Chrome** | Windows 自带 Edge 即可，AI 会通过 `--headless=new` 与 CDP 协议控制逐帧截图并开启 D3D11 硬件路径 | `Test-Path "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"` |
-| **本地游戏与音乐路径** | 备好你的 Steam CK3 本体目录、Workshop Mod 目录（若有）、`.ck3` 存档路径与纯音乐 BGM 文件夹 | 让 AI 在第 1 步自动探测路径是否存在 |
+| 组件 | 级别 | 你需要做什么 | 快速自检命令（Windows PowerShell 5.1） |
+|---|---|---|---|
+| **Node.js (v22+)** | **必选** | 安装 Node.js（原生内置 `WebSocket` 与 `fetch`，**无需安装** Puppeteer / Playwright） | `node -v`<br>`npm.cmd -v` |
+| **FFmpeg 完整版** | **必选** | 下载 **Full Build** 版加入系统 `PATH`（精简版缺 `h264_nvenc` 及音频滤镜） | `ffmpeg -hide_banner -encoders \| Select-String "h264_nvenc"` |
+| **Microsoft Edge / Chrome** | **必选** | Windows 自带 Edge 即可，AI 通过 `--headless=new` 与 CDP 逐帧渲染 | `Test-Path "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"` |
+| **CK3 游戏文件与存档** | **必选** | **教程以 Steam 版目录为例**，非 Steam 版（Xbox/GOG/本地免安装版）同样可用；**AI 会先自动搜盘并汇报是否找到** | AI 自动扫描后输出报告 |
+| **配音工具 / 本地 BGM** | **可选（默认留空）** | 不需要预先装本地语音克隆引擎！仅当你明确需要配音或背景音乐时，AI 才会单独询问并按需配置 `msedge-tts` 或读取你的音乐目录 | 首轮对话中单独确认 |
 
 > **Windows 终端两个实用提醒**：
 > 1. Windows PowerShell 5.1 不支持 `&&` / `||`，运行多条命令请用 `;` 衔接；
@@ -110,55 +106,48 @@
 
 ### 2. 需要安装哪些 AI Skill 与规则？（重点标注）
 
-**明确说明：无需安装任何外部 Marketplace 收费插件或额外 MCP Server。**
+**明确说明：无需安装任何外部 Marketplace 收费插件或额外 MCP Server；也不要求用户预先部署任何本地配音引擎或语音 Skill。**
 只要你的 AI Agent 具备基本的**本地文件读写 + 终端命令执行 + 看图（Multimodal）**能力即可。建议按以下方式挂载本仓库自带的 **Skill 与规则**：
 
-1. **挂载核心工作流 Skill（强烈推荐）**：
+1. **挂载核心工作流 Skill（推荐）**：
    - **Antigravity 用户**：将本仓库的 [`.agents/skills/ck3-chronicle-video/SKILL.md`](./.agents/skills/ck3-chronicle-video/SKILL.md) 复制到你的项目工作区 `.agents/skills/ck3-chronicle-video/SKILL.md`（仅对当前项目生效），或放到本机全局目录 `~/.gemini/config/skills/ck3-chronicle-video/SKILL.md`（全机器通用）。
-   - **Antigravity 内置辅助（无需额外安装）**：如后续想修改 Skill 结构或打包团队插件，可让 AI 参考内置 `agy-customizations` 与 `plugin` 说明；制作流程本身无需调用。
-   - **其他 AI 工具用户**（Cursor / Claude Code / Codex 等）：直接把该 `SKILL.md` 与 `docs/` 目录作为上下文文件喂给对话即可。
-2. **挂载投稿与封面红线规则**：
-   - 将 [`templates/AGENTS.example.md`](./templates/AGENTS.example.md) 复制到你的视频项目根目录并改名为 `AGENTS.md`，防止 AI 生成超字数、撞色或带箭头的违规封面。
+   - **Antigravity 内置辅助（无需额外安装）**：如后续想修改 Skill 结构或打包插件，可让 AI 参考内置 `agy-customizations` 与 `plugin` 说明；制作流程本身无需调用。
+   - **其他 AI 工具用户**（Cursor / Claude Code / Codex 等）：直接把本仓库下载后让 AI 读取 `SKILL.md` 与 `docs/` 即可。
+2. **挂载投稿与封面红线规则（如要公开投稿再配）**：
+   - 若打算做完整投稿成片，可将 [`templates/AGENTS.example.md`](./templates/AGENTS.example.md) 复制到视频项目根目录并改名为 `AGENTS.md`；若只是个人快速生成一段历史演变动画，按需裁剪即可。
 
 ---
 
 ## 快速上手（投喂 AI Agent）
 
 1. 点击 GitHub 页面右上角绿色 **`<> Code` → `Download ZIP`** 下载并解压到本地（或直接把本仓库链接发给你的 AI 助手）。
-2. 打开你常用的 AI Agent，按下面 **3 轮提示词**依次投喂即可：
+2. 打开你常用的 AI Agent，**甚至不用自己先翻文件夹找路径**，按下面 **3 轮提示词**依次投喂即可：
 
-#### 第 1 轮：让 AI 先体检存档并出策划方案（不动手写渲染代码）
+#### 第 1 轮：让 AI 读取文档 → 自动找齐游戏文件并汇报 → 只分析存档并单独询问附加项
 ```text
-请先阅读我下载的 CK3 编年史蓝图包里的以下文件：
+请先完整阅读我下载的 CK3 编年史蓝图包里的以下文档：
 - .agents/skills/ck3-chronicle-video/SKILL.md
 - docs/CK3存档编年史视频全流程制作教程_人机通用版.md
 - templates/AGENTS.example.md
+- templates/architecture-blueprints.md
 
-然后请检查我的电脑环境（Node、FFmpeg h264_nvenc、Edge），并分析我的存档与本地素材：
-- 存档路径：<填入你的 .ck3 路径>
-- CK3 本体目录：<填入 Steam game 目录>
-- Workshop Mod 目录：<填入 1158310 目录，无则写无>
-- 背景音乐目录：<填入你的音乐文件夹>
-
-要求【本轮先只输出编年史分析方案，不要开始生成代码和渲染】：
-1. 梳理起止年份、核心君主更替与关键历史节点；
-2. 区分亲征、开边工程与封臣自主扩张，规划口播归因与外部天朝/世界列强联动；
-3. 提取可作为地图右侧档案卡展示的非军事事件（教义、文化、科举、疫病、宝物等）；
-4. 推荐 1～2 首契合情绪的 BGM 及切换时间点。
+读完后【请先只执行以下检查与分析，暂不要开始搭建工程或渲染】：
+1. 自动探测本机电脑的制作环境（Node、FFmpeg、NVENC 独显、Edge）以及对应的游戏资产（游戏本体 game/、Mod 目录、.ck3 存档目录）；注：教程以 Steam 版为例，如果你没在默认 Steam 位置找到，请如实列出并问我是否为非 Steam 版或其他路径；
+2. 明确输出一份「是否找到相关游戏文件的匹配结果表」；只要游戏本体与目标存档能对应上，请直接分析存档起止年份、核心历程与可选世界/非军事素材；
+3. 对于配音、背景音乐（BGM）、是否输出封面与平台文案等附加设置，请默认留空，并在这里单独列出选项询问我的意见。
 ```
 
-#### 第 2 轮：方案确认后自动搭建工程并跑 14 秒关键帧视觉自查
+#### 第 2 轮：确认配置后构建工程并跑 14 秒关键帧视觉自查
 ```text
-分析方案确认。请严格参考 templates/architecture-blueprints.md 和 docs/images/ 里的 3 张成品风格参考图，搭建完整独立工程目录并运行：
-1. 屏幕字幕与 HUD 年号全部用阿拉伯数字且不加括号，口播轨道自动转中文读法（{ sub, tts }）；
-2. 严格先合成配音测出毫秒时长并自动回写 scenes.js，BGM 启用侧链闪避护住人声；
-3. 先运行 export-video.js --keyframes，并用看图工具亲自逐张检查 12 张关键帧与封面，确认无标签重叠、连续标点避头或封面超字超色后再汇报给我。
+以上方案与我的配音/BGM 选择已确认。请严格对照 templates/architecture-blueprints.md 和 docs/images/ 里的成品风格图，搭建完整独立工程目录并运行：
+1. 若我选择了无配音无 BGM 的轻量模式，则跳过配音混音直接用纯视觉时间轴；若启用配音，则严格先测语音毫秒时长再回写 scenes.js 并做好侧链闪避；
+2. 先运行 export-video.js --keyframes，并用看图工具亲自逐张检查关键帧（及封面），确认无标签重叠或中文避头异常后再汇报给我。
 ```
 
 #### 第 3 轮：关键帧过审后启动 GPU 并发导出与验收交付
 ```text
-关键帧视觉检查通过，请按教程第 5～6 阶段启用 Edge D3D11 + h264_nvenc + 6 路并发分段导出全片 1080p 60fps MP4。
-完成后请实测 ffprobe 流信息、volumedetect 音量，在分段交界处抽帧目检，并生成 README.md 与 发布文案.md（含 3 条 ≤30 字标题、简介与 #话题 标签）。
+关键帧视觉检查通过，请按教程第 5～6 阶段启用 Edge D3D11 + h264_nvenc + 6 路并发分段导出全片 1080p 60fps MP4（无独显则切 --cpu）。
+导出完成后请实测 ffprobe 流信息，并在分段交界处抽帧目检，最后交付成片（如需要，同步整理 README.md 与 发布文案.md）。
 ```
 
 ---
@@ -167,17 +156,18 @@
 
 ```mermaid
 flowchart TD
-    S0["准备：.ck3 存档 + 本体/Mod + BGM + AGENTS.md + SKILL.md"] --> S1["阶段 1：体检存档并输出分析方案（不写死地图碎片）"]
-    S1 --> S2["阶段 2：build-data.js 提取拓扑弧、地形浮雕与编年快照"]
-    S2 --> S3["阶段 3：build-narration.js 双轨文案配音 + BGM 混音回写时长"]
+    S0["准备：加载本仓库文档 / Skill / 规则模板"] --> S1["阶段 1：自动探测游戏本体/Mod/存档并输出匹配回执"]
+    S1 --> S1B{"主干匹配完成，单独询问附加项"}
+    S1B --> S2["阶段 2：存档分析定调 & build-data.js 提取地图拓扑与快照"]
+    S2 --> S3["阶段 3：配音与 BGM 默认留空（按需合成混音或走纯画面轻量轴）"]
     S3 --> S4["阶段 4：engine.js 渲染 + 14秒 --keyframes 快速视觉体检"]
     S4 --> Q{"多模态看图自查通过？"}
     Q -- "微调镜头/避头排版" --> S4
     Q -- "通过" --> S5["阶段 5：RTX h264_nvenc + 6 路并发分段导出与无损合流"]
-    S5 --> S6["阶段 6：ffprobe 校验 + 接缝抽帧复检 + 发布文案交付"]
+    S5 --> S6["阶段 6：ffprobe 校验 + 接缝抽帧复检 + 按需交付文案"]
 ```
 
-更详细的参数说明、FFmpeg 混音滤镜链、数据结构 Schema 与 **10 条 AI 执行防踩坑铁律**，请直接查阅：
+更详细的参数说明、自动搜盘 PowerShell 脚本、FFmpeg 混音滤镜链与 **10 条 AI 执行防踩坑铁律**，请直接查阅：
 - [完整图文制作教程（人机通用实战版）](./docs/CK3存档编年史视频全流程制作教程_人机通用版.md)
 - [AI 技术契约与架构蓝图](./templates/architecture-blueprints.md)
 
