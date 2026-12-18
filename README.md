@@ -44,6 +44,14 @@
 
 ## 视觉效果预览
 
+<div align="center">
+  <img src="docs/images/preview_timelapse.gif" width="840" alt="867-1175 全史扩张延时预览" />
+  <br />
+  <sub><b>867—1175 全史扩张动态延时预览</b>（原片 0:00—3:26 15 倍速浓缩，止于 1175 年终局扩张）</sub>
+</div>
+
+<br />
+
 多模态 AI 在复刻时，可直接读取下方参考图对标视觉风格、暗金地图质感、右侧档案卡边距与文字克制度：
 
 <table>
@@ -74,7 +82,7 @@
 | [`.agents/skills/ck3-chronicle-video/SKILL.md`](./.agents/skills/ck3-chronicle-video/SKILL.md) | **标准化 AI Skill** | 放进 `.agents/skills/` 或全局 `~/.gemini/config/skills/` 后自动教 AI 按 6 步工作流开工 |
 | [`templates/AGENTS.example.md`](./templates/AGENTS.example.md) | **工作区规则模板** | 复制重命名为 `AGENTS.md` 放进视频目录，约束 1080p/60s/封面 16 字 3 色与交付文案 |
 | [`templates/architecture-blueprints.md`](./templates/architecture-blueprints.md) | **AI 技术契约蓝图** | 给 AI 抄作业用的数据结构 Schema、混音链路参数与 NVENC 并发参数表 |
-| [`docs/images/`](./docs/images) | **3 张成品视觉标杆** | 供多模态 AI 直接看图对齐构图、配色与字体比例 |
+| [`docs/images/`](./docs/images) | **视觉标杆与延时预览** | `3` 张成品视觉标杆图 + `1` 张动态延时预览 GIF，供多模态 AI 直接看图对齐构图、配色与字体比例 |
 
 ---
 
